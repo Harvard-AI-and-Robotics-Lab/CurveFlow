@@ -1,0 +1,62 @@
+# Python/ML
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Environnement
+.env
+config/local_*.json  # Tes configs locales sensibles
+config/config.env
+wandb/
+cache/
+checkpoints/
+models/  # Si checkpoints finaux
+data/
+datasets/
+Users/
+
+# Logs/Output
+*.log
+debug.log
+args_*.txt
+sdxl_test.png
+test.ipynb  # Ou garde si utile
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# ML spécifique (WandB, PyTorch)
+wandb/
+runs/
+lightning_logs/
+huggingface_hub_cache/
+*.pkl
+*.pt
+*.pth
+train_*.sh
+train_*.py  # Scripts locaux
