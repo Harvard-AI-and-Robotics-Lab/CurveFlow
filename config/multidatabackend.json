@@ -1,0 +1,19 @@
+[
+  {
+    "id": "coco_images",
+    "type": "local",
+    "instance_data_dir": "data/project/python/datasets/coco14/train",
+    "crop": false,
+    "resolution": 1024,
+    "resolution_type": "pixel",
+    "probability": 1.0,
+    "repeats": 1
+  },
+  {
+    "id": "coco_text",
+    "dataset_type": "text_embeds",
+    "default": true,
+    "type": "local",
+    "cache_dir": "cache"
+  }
+]

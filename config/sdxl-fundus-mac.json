@@ -1,0 +1,22 @@
+{
+  "model_family": "sdxl",
+  "model_type": "lora",
+  "pretrained_model_name_or_path": "stabilityai/stable-diffusion-xl-base-1.0",
+  "resolution": 384,
+  "train_batch_size": 1,
+  "gradient_accumulation_steps": 1,
+  "optimizer": "adamw_schedulefree",
+  "learning_rate": 1e-5,
+  "lora_rank": 8,
+  "gradient_checkpointing": true,
+  "unet_attention_slice": true,
+  "override_dataset_config": true,
+  "disable_benchmark": true,
+  "report_to": "none",
+  "validation_on_startup": false,
+  "num_validation_images": 0,
+  "max_train_steps": 100,
+  "num_train_epochs": 0,
+  "output_dir": "./checkpoints/sdxl-fundus-mac",
+  "data_backend_config": "./config/local_fundus_sdxl_mac.json"
+}

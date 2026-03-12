@@ -1,0 +1,20 @@
+[
+  {
+    "id": "fundus_univg",
+    "type": "local",
+    "dataset_type": "image",
+    "instance_data_dir": "data/fundus/univg/images/png",
+    "crop": false,
+    "resolution": 384,
+    "resolution_type": "pixel",
+    "probability": 1.0,
+    "repeats": 1
+  },
+  {
+    "id": "fundus_text_cache",
+    "type": "local",
+    "dataset_type": "text_embeds",
+    "default": true,
+    "cache_dir": "cache"
+  }
+]
