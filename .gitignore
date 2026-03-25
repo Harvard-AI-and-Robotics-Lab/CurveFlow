@@ -29,7 +29,8 @@ config/local_*.json
 config/config.env
 cache/
 checkpoints/
-models/  # Poids Hugging Face / checkpoints lourds en local
+# Poids Hugging Face / checkpoints lourds en local
+models/
 data/
 datasets/
 Users/
