@@ -1,0 +1,22 @@
+[
+  {
+    "id": "fundus_univg",
+    "type": "local",
+    "dataset_type": "image",
+    "instance_data_dir": "data/fundus/univg/images/png",
+    "caption_strategy": "instance_prompt",
+    "instance_prompt": "normal color retinal fundus photograph, 45 degree field, centered on optic disc, sharp optic disc margins, homogeneous orange background, clear and detailed retinal vessels, realistic clinical imaging, high resolution",
+    "crop": false,
+    "resolution": 512,
+    "resolution_type": "pixel",
+    "probability": 1.0,
+    "repeats": 1
+  },
+  {
+    "id": "fundus_text_cache",
+    "type": "local",
+    "dataset_type": "text_embeds",
+    "default": true,
+    "cache_dir": "cache"
+  }
+]

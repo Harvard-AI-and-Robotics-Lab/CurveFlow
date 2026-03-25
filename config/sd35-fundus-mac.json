@@ -1,0 +1,21 @@
+{
+  "model_family": "sd3",
+  "model_type": "lora",
+  "pretrained_model_name_or_path": "stabilityai/stable-diffusion-3.5-large",
+  "resolution": 512,
+  "train_batch_size": 1,
+  "gradient_accumulation_steps": 1,
+  "optimizer": "adamw_schedulefree",
+  "learning_rate": 6e-6,
+  "lora_rank": 4,
+  "gradient_checkpointing": true,
+  "max_train_steps": 50,
+  "num_train_epochs": 0,
+  "output_dir": "./checkpoints/sd35-fundus-mac",
+  "data_backend_config": "./config/local_fundus_sd35_mac_40img.json",
+  "override_dataset_config": true,
+  "disable_benchmark": true,
+  "report_to": "none",
+  "validation_on_startup": false,
+  "num_validation_images": 0
+}

@@ -142,6 +142,14 @@ def retrieve_validation_images():
 def prepare_validation_prompt_list(args, embed_cache):
     validation_negative_prompt_embeds = None
     validation_negative_pooled_embeds = None
+    # Skip all validation setup when no validation will run (saves 1–3 min negative prompt embed on MPS/CPU)
+    if (
+        getattr(args, "num_validation_images", 0) == 0
+        and not getattr(args, "validation_prompt", None)
+        and not getattr(args, "validation_prompt_library", False)
+        and not getattr(args, "user_prompt_library", None)
+    ):
+        return ([], [], None, None)
     validation_prompts = (
         [""] if not StateTracker.get_args().validation_disable_unconditional else []
     )
@@ -218,7 +226,9 @@ def prepare_validation_prompt_list(args, embed_cache):
 
     # Compute negative embed for validation prompts, if any are set.
     if validation_prompts:
-        logger.info("Precomputing the negative prompt embed for validations.")
+        logger.info(
+            "Precomputing the negative prompt embed for validations (can take 1–3 min on MPS/CPU)."
+        )
         if model_type == "sdxl" or model_type == "sd3" or model_type == "kolors":
             (
                 validation_negative_prompt_embeds,
@@ -228,6 +238,7 @@ def prepare_validation_prompt_list(args, embed_cache):
                 is_validation=True,
                 load_from_cache=False,
             )
+            logger.info("Negative prompt embed precomputation done.")
             return (
                 validation_prompts,
                 validation_shortnames,

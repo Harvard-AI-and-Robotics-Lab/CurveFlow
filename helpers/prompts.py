@@ -374,7 +374,7 @@ class PromptHandler:
                 data_backend=data_backend,
                 sampler_backend_id=sampler_backend_id,
             )
-        elif caption_strategy == "instanceprompt":
+        elif caption_strategy in ("instance_prompt", "instanceprompt"):
             return instance_prompt
         elif caption_strategy == "csv":
             return data_backend.get_caption(image_path)
@@ -447,7 +447,7 @@ class PromptHandler:
                     )
                 except:
                     continue
-            elif caption_strategy == "instanceprompt":
+            elif caption_strategy in ("instance_prompt", "instanceprompt"):
                 return [instance_prompt]
             elif caption_strategy == "csv":
                 caption = data_backend.get_caption(image_path)

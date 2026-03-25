@@ -230,7 +230,7 @@ class Trainer:
                 [
                     self.init_preprocessing_models,
                     self.init_data_backend,
-                    self.init_validation_prompts,
+                    # init_validation_prompts is called inside init_data_backend; skip here to avoid computing negative prompt embed twice
                     self.init_unload_text_encoder,
                     self.init_unload_vae,
                     self.init_load_base_model,
@@ -2127,7 +2127,21 @@ class Trainer:
             while True:
                 self._exit_on_signal()
                 step += 1
+                if (
+                    self.accelerator.is_main_process
+                    and step == 1
+                    and self.state["global_step"] == 0
+                ):
+                    logger.info(
+                        "Step 1: fetching batch (with VAE on-demand this can take 2–5 min on MPS for the first image)."
+                    )
                 batch = iterator_fn(step, *iterator_args)
+                if (
+                    self.accelerator.is_main_process
+                    and step == 1
+                    and self.state["global_step"] == 0
+                ):
+                    logger.info("Batch ready, running forward/backward (first step is often slow on MPS).")
                 training_logger.debug(f"Iterator: {iterator_fn}")
                 if self.config.lr_scheduler == "cosine_with_restarts":
                     self.extra_lr_scheduler_kwargs["step"] = self.state["global_step"]

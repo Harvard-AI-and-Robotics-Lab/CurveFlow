@@ -23,12 +23,13 @@ MANIFEST
 
 # Environnement
 .env
-config/local_*.json  # Tes configs locales sensibles
+# Configs perso (chemins machine) — les configs fundus partagées sont ré-incluses plus bas
+config/local_*.json
+!config/local_fundus*.json
 config/config.env
-wandb/
 cache/
 checkpoints/
-models/  # Si checkpoints finaux
+models/  # Poids Hugging Face / checkpoints lourds en local
 data/
 datasets/
 Users/
@@ -38,7 +39,10 @@ Users/
 debug.log
 args_*.txt
 sdxl_test.png
-test.ipynb  # Ou garde si utile
+sd35_fundus_test*.png
+
+# Notebooks
+.ipynb_checkpoints/
 
 # IDE
 .vscode/
@@ -58,5 +62,3 @@ huggingface_hub_cache/
 *.pkl
 *.pt
 *.pth
-train_*.sh
-train_*.py  # Scripts locaux

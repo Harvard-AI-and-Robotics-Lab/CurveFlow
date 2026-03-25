@@ -28,6 +28,15 @@ CUDA_VISIBLE_DEVICES=0,1,2,3 CONFIG_ENV_FILE='config/config_rw_base.env' CONFIG_
 CUDA_VISIBLE_DEVICES=0,1,2,3 CONFIG_ENV_FILE='config/config_proposed.env' CONFIG_JSON_FILE='config/config_proposed.json' CONFIG_BACKEND=json DISABLE_UPDATES=1 ./train_proposed.sh
 ```
 
+## LoRA SD 3.5 on Mac (40 images, no captions)
+
+Pour un fine-tuning LoRA avec une quarantaine d’images de fond d’œil **sans annotations** (un seul prompt pour toutes les images) sur Mac (MPS) :
+
+1. Mets tes images dans `data/fundus_40/`.
+2. Lance : `python train_sd35_mac.py`
+
+Détails : [docs/LORA_FUNDUS_40_MAC.md](docs/LORA_FUNDUS_40_MAC.md).
+
 ## Inference
 ```bash
 CUDA_VISIBLE_DEVICES=0 bash ./inference.sh

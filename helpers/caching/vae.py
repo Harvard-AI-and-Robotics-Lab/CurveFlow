@@ -907,6 +907,13 @@ class VAECache(WebhookMixin):
         futures = []
         processed_images = self._list_cached_images()
         aspect_bucket_cache = self.metadata_backend.read_cache().copy()
+        total_to_process = len(
+            [p for sl in aspect_bucket_cache.values() for p in sl]
+        ) - len(processed_images)
+        if total_to_process > 0 and get_rank() == 0:
+            logger.info(
+                f"(id={self.id}) VAE cache: encoding {total_to_process} images (can take 30–60+ min on Mac MPS; progress below)."
+            )
 
         # Extract and shuffle the keys of the dictionary
         do_shuffle = (
