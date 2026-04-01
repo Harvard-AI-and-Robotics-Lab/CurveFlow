@@ -1,0 +1,21 @@
+[
+  {
+    "id": "fundus_annotated",
+    "type": "local",
+    "dataset_type": "image",
+    "instance_data_dir": "/shared/ssd_14T/home/charlesgirardot/CurveFlow_AAAI/data/fundus_annotated",
+    "caption_strategy": "textfile",
+    "crop": false,
+    "resolution": 512,
+    "resolution_type": "pixel",
+    "probability": 1.0,
+    "repeats": 1
+  },
+  {
+    "id": "fundus_text_cache",
+    "type": "local",
+    "dataset_type": "text_embeds",
+    "default": true,
+    "cache_dir": "/shared/ssd_14T/home/charlesgirardot/CurveFlow_AAAI/cache"
+  }
+]
