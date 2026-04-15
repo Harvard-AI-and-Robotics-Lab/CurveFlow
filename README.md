@@ -68,3 +68,16 @@ bash ./evaluate_CLAIR_with_generated_captions.sh
   
   <img src="fig/merged_000000002592_annotated.png" width="800" />
 </p>
+
+### Citation
+
+If you find this work useful, please cite:
+
+```bibtex
+@article{luo2025curveflow,
+  title={Curveflow: Curvature-guided flow matching for image generation},
+  author={Luo, Yan and Du, Drake and Huang, Hao and Fang, Yi and Wang, Mengyu},
+  journal={arXiv preprint arXiv:2508.15093},
+  year={2025}
+}
+```
